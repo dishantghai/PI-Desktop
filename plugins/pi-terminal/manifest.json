@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "local.pi-terminal",
+  "name": "Terminal",
+  "version": "0.1.0",
+  "description": "A real terminal in the work panel that opens in the current project, keeps running while the panel is closed, restores tabs and scrollback after a restart, and shuts every shell down cleanly.",
+  "author": "local",
+  "categories": ["productivity", "developer-tools"],
+  "safetyNotes": "Runs your login shell in a pseudo-terminal from the plugin process using node-pty; this is outside the host permission gateway by nature, exactly like Terminal.app. Shells start only in directories the host knows as projects (or your home folder) and receive a minimal environment, never the app's provider keys. Scrollback is saved to the plugin's private data folder (file mode 0600) so it can be restored; set 'Restore after restart' to 'layout' or 'off' to keep it off disk. Closing a tab, disabling the plugin, or quitting the app hangs up every shell and force-kills anything that ignores it.",
+  "main": "main.js",
+  "contributes": {
+    "views": [
+      {
+        "id": "terminal",
+        "title": { "en": "Terminal", "zh-CN": "终端" },
+        "icon": "terminal",
+        "entry": "views/index.html",
+        "order": 30
+      }
+    ],
+    "commands": [
+      { "id": "pi-terminal.open", "title": "Terminal: Show Terminal", "keywords": ["terminal", "shell", "console"] },
+      { "id": "pi-terminal.new", "title": "Terminal: New Terminal in Project", "keywords": ["terminal", "new", "shell", "tab"] }
+    ],
+    "settings": [
+      { "key": "openShortcut", "title": "Show terminal shortcut", "type": "shortcut", "default": "Ctrl+Backquote", "command": "pi-terminal.open", "scope": "plugin" },
+      { "key": "newShortcut", "title": "New terminal shortcut", "type": "shortcut", "default": "Ctrl+Shift+Backquote", "command": "pi-terminal.new", "scope": "plugin" },
+      { "key": "restore", "title": "Restore after restart", "type": "select", "default": "full",
+        "enum": [
+          { "value": "full", "label": "Tabs, folders and scrollback" },
+          { "value": "layout", "label": "Tabs and folders only" },
+          { "value": "off", "label": "Nothing" }
+        ] },
+      { "key": "closeOnExit", "title": "Close tab when the shell exits", "type": "select", "default": "clean",
+        "enum": [
+          { "value": "clean", "label": "When it exits cleanly (code 0)" },
+          { "value": "always", "label": "Always" },
+          { "value": "never", "label": "Never (press Enter to restart)" }
+        ] },
+      { "key": "shell", "title": "Shell path (empty = your login shell)", "type": "string", "default": "" },
+      { "key": "shellArgs", "title": "Shell arguments (empty = -l)", "type": "string", "default": "" },
+      { "key": "fontFamily", "title": "Font family (empty = SF Mono / Menlo)", "type": "string", "default": "" },
+      { "key": "fontSize", "title": "Font size", "type": "number", "default": 13 },
+      { "key": "scrollback", "title": "Scrollback lines", "type": "number", "default": 5000 },
+      { "key": "persistLines", "title": "Scrollback lines kept across restarts", "type": "number", "default": 2000 },
+      { "key": "cursorStyle", "title": "Cursor style", "type": "select", "default": "block",
+        "enum": [
+          { "value": "block", "label": "Block" },
+          { "value": "bar", "label": "Bar" },
+          { "value": "underline", "label": "Underline" }
+        ] },
+      { "key": "cursorBlink", "title": "Blinking cursor", "type": "boolean", "default": true },
+      { "key": "macOptionIsMeta", "title": "Use Option as Meta key", "type": "boolean", "default": false },
+      { "key": "copyOnSelect", "title": "Copy on select", "type": "boolean", "default": false },
+      { "key": "closeGraceMs", "title": "Grace period before force-killing on close (ms)", "type": "number", "default": 1500 }
+    ]
+  },
+  "permissions": ["ui.view", "clipboard.write", "shell.openExternal"],
+  "engines": { "piDesktop": ">=0.24.0-beta.1" },
+  "activationEvents": ["onStartup"],
+  "license": "MIT"
+}

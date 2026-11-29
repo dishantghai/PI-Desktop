@@ -1,0 +1,24 @@
+{
+  "name": "pi-terminal-plugin",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Project terminal for PI-Desktop (plugin build tooling; the plugin itself is the built directory).",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node --test --test-timeout=30000 test/*.test.mjs",
+    "test:e2e": "node build.mjs && node test/e2e/run.mjs"
+  },
+  "devDependencies": {
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/addon-search": "^0.16.0",
+    "@xterm/addon-serialize": "^0.14.0",
+    "@xterm/addon-unicode11": "^0.9.0",
+    "@xterm/addon-web-links": "^0.12.0",
+    "@xterm/addon-webgl": "^0.19.0",
+    "@xterm/headless": "^6.0.0",
+    "@xterm/xterm": "^6.0.0",
+    "esbuild": "^0.25.12",
+    "node-pty": "1.1.0"
+  }
+}

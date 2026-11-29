@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="pi-plugin-chrome" content="v2" />
+    <title>Terminal</title>
+    <link rel="stylesheet" href="./assets/xterm.css" />
+    <link rel="stylesheet" href="./assets/view.css" />
+    <script src="./assets/app.js" defer></script>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="tabs" id="tabs" role="tablist" aria-label="Terminals"></div>
+      <button class="icon" id="new" title="New terminal (⌘T)" aria-label="New terminal">+</button>
+      <div class="spacer"></div>
+      <span class="project" id="project" title=""></span>
+      <button class="icon" id="menu" title="More" aria-label="More actions" aria-haspopup="menu">⋯</button>
+    </header>
+    <div class="menu" id="menu-pop" role="menu" hidden>
+      <button role="menuitem" data-action="clear">Clear <kbd>⌘K</kbd></button>
+      <button role="menuitem" data-action="find">Find <kbd>⌘F</kbd></button>
+      <button role="menuitem" data-action="rename">Rename tab</button>
+      <button role="menuitem" data-action="restart">Restart shell</button>
+      <hr />
+      <button role="menuitem" data-action="close-all" class="danger">Close all terminals in this project</button>
+    </div>
+    <div class="find" id="find" hidden>
+      <input id="find-input" type="text" placeholder="Find" aria-label="Find in terminal" spellcheck="false" />
+      <span id="find-count"></span>
+      <button class="icon" id="find-prev" title="Previous (⇧↵)" aria-label="Previous match">↑</button>
+      <button class="icon" id="find-next" title="Next (↵)" aria-label="Next match">↓</button>
+      <button class="icon" id="find-close" title="Close (Esc)" aria-label="Close find">×</button>
+    </div>
+    <div class="confirm" id="confirm" hidden role="alertdialog" aria-live="assertive">
+      <span id="confirm-text"></span>
+      <button id="confirm-yes" class="danger">Terminate</button>
+      <button id="confirm-no">Cancel</button>
+    </div>
+    <main id="stage"></main>
+    <div class="empty" id="empty" hidden>
+      <p>No terminal open in this project.</p>
+      <button id="empty-new">New terminal</button>
+    </div>
+    <div class="error" id="error" hidden></div>
+  </body>
+</html>
